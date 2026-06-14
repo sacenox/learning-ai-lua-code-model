@@ -12,6 +12,7 @@ This repo currently contains:
 - a source log in `data/SOURCES.md`
 - a standard-library-only preparation script in `src/lua_code_model/prepare_tiny_corpus.py`
 - a PyTorch bigram training script in `src/lua_code_model/train_bigram.py`
+- a PyTorch fixed-context MLP training script in `src/lua_code_model/train_mlp.py`
 - short learning notes in `notes/`
 
 ## Install/sync dependencies
@@ -53,13 +54,28 @@ This trains a very small next-character model and writes:
 checkpoints/bigram_tiny.pt
 ```
 
-The checkpoint is ignored by git because it is generated output.
+## Train the fixed-context MLP model
+
+After preparing the corpus:
+
+```bash
+PYTHONPATH=src uv run python -m lua_code_model.train_mlp
+```
+
+This trains a model that uses the previous 32 characters to predict the next character and writes:
+
+```text
+checkpoints/mlp_tiny.pt
+```
+
+Checkpoints are ignored by git because they are generated output.
 
 ## Learning notes
 
 - `notes/001-first-dataset.md`: first dataset, tokenization, and train/validation split
 - `notes/002-bigram-pytorch.md`: tensors, batches, logits, loss, gradients, optimizers, and checkpoints
+- `notes/003-fixed-context-mlp.md`: embeddings, fixed context windows, hidden layers, and ReLU
 
 ## Next likely step
 
-After the bigram training loop is clear, the next milestone is to build a model that can use more context than one character.
+After the fixed-context MLP is clear, the next milestone is a tiny GPT-style Transformer with self-attention.
