@@ -11,7 +11,18 @@ This repo currently contains:
 - a small hand-written Lua corpus in `data/raw/tiny_lua_corpus.txt`
 - a source log in `data/SOURCES.md`
 - a standard-library-only preparation script in `src/lua_code_model/prepare_tiny_corpus.py`
-- short learning notes in `notes/001-first-dataset.md`
+- a PyTorch bigram training script in `src/lua_code_model/train_bigram.py`
+- short learning notes in `notes/`
+
+## Install/sync dependencies
+
+This project uses `uv`.
+
+```bash
+uv sync
+```
+
+The only third-party dependency at this stage is PyTorch.
 
 ## Prepare the tiny corpus
 
@@ -21,12 +32,6 @@ From the project root:
 PYTHONPATH=src uv run python -m lua_code_model.prepare_tiny_corpus
 ```
 
-This project currently has no third-party Python dependencies. If you are not using `uv`, the same script can be run with plain Python:
-
-```bash
-PYTHONPATH=src python -m lua_code_model.prepare_tiny_corpus
-```
-
 The script writes generated files to `data/processed/`:
 
 - `tiny_train.txt` and `tiny_val.txt`: human-readable text splits
@@ -34,8 +39,27 @@ The script writes generated files to `data/processed/`:
 - `tiny_vocab.json`: character-to-ID mapping
 - `tiny_metadata.json`: basic dataset statistics
 
+## Train the tiny bigram model
+
+After preparing the corpus:
+
+```bash
+PYTHONPATH=src uv run python -m lua_code_model.train_bigram
+```
+
+This trains a very small next-character model and writes:
+
+```text
+checkpoints/bigram_tiny.pt
+```
+
+The checkpoint is ignored by git because it is generated output.
+
+## Learning notes
+
+- `notes/001-first-dataset.md`: first dataset, tokenization, and train/validation split
+- `notes/002-bigram-pytorch.md`: tensors, batches, logits, loss, gradients, optimizers, and checkpoints
+
 ## Next likely step
 
-After this pipeline is clear, the next milestone is to add PyTorch and train a very small model to predict the next character.
-
-We should ask before adding PyTorch because it is the first third-party dependency.
+After the bigram training loop is clear, the next milestone is to build a model that can use more context than one character.
