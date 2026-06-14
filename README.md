@@ -13,6 +13,7 @@ This repo currently contains:
 - a standard-library-only preparation script in `src/lua_code_model/prepare_tiny_corpus.py`
 - a PyTorch bigram training script in `src/lua_code_model/train_bigram.py`
 - a PyTorch fixed-context MLP training script in `src/lua_code_model/train_mlp.py`
+- a tiny GPT-style Transformer training script in `src/lua_code_model/train_gpt.py`
 - short learning notes in `notes/`
 
 ## Install/sync dependencies
@@ -68,6 +69,20 @@ This trains a model that uses the previous 32 characters to predict the next cha
 checkpoints/mlp_tiny.pt
 ```
 
+## Train the tiny GPT-style Transformer model
+
+After preparing the corpus:
+
+```bash
+PYTHONPATH=src uv run python -m lua_code_model.train_gpt
+```
+
+This trains a small character-level GPT-style Transformer with causal self-attention and writes:
+
+```text
+checkpoints/gpt_tiny.pt
+```
+
 Checkpoints are ignored by git because they are generated output.
 
 ## Learning notes
@@ -75,7 +90,9 @@ Checkpoints are ignored by git because they are generated output.
 - `notes/001-first-dataset.md`: first dataset, tokenization, and train/validation split
 - `notes/002-bigram-pytorch.md`: tensors, batches, logits, loss, gradients, optimizers, and checkpoints
 - `notes/003-fixed-context-mlp.md`: embeddings, fixed context windows, hidden layers, and ReLU
+- `notes/004-tiny-gpt.md`: token/position embeddings, self-attention, causal masks, Transformer blocks, residuals, and LayerNorm
+- `notes/005-session-handoff.md`: current project state, learned concepts, run commands, and recommended next steps
 
 ## Next likely step
 
-After the fixed-context MLP is clear, the next milestone is a tiny GPT-style Transformer with self-attention.
+After the tiny GPT architecture is clear, the next milestone is to add a separate sampling script that loads checkpoints without retraining.
