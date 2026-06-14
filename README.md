@@ -14,6 +14,7 @@ This repo currently contains:
 - a PyTorch bigram training script in `src/lua_code_model/train_bigram.py`
 - a PyTorch fixed-context MLP training script in `src/lua_code_model/train_mlp.py`
 - a tiny GPT-style Transformer training script in `src/lua_code_model/train_gpt.py`
+- a checkpoint sampling script in `src/lua_code_model/sample.py`
 - short learning notes in `notes/`
 
 ## Install/sync dependencies
@@ -85,6 +86,26 @@ checkpoints/gpt_tiny.pt
 
 Checkpoints are ignored by git because they are generated output.
 
+## Generate from a saved checkpoint
+
+After training at least one model, sample from a checkpoint without retraining:
+
+```bash
+PYTHONPATH=src uv run python -m lua_code_model.sample
+```
+
+By default this loads `checkpoints/gpt_tiny.pt`. You can choose a checkpoint, prompt, temperature, and output length:
+
+```bash
+PYTHONPATH=src uv run python -m lua_code_model.sample \
+  --checkpoint checkpoints/gpt_tiny.pt \
+  --prompt "local function" \
+  --max-new-tokens 300 \
+  --temperature 0.8
+```
+
+The script can load the current bigram, MLP, and GPT checkpoints.
+
 ## Learning notes
 
 - `notes/001-first-dataset.md`: first dataset, tokenization, and train/validation split
@@ -92,7 +113,8 @@ Checkpoints are ignored by git because they are generated output.
 - `notes/003-fixed-context-mlp.md`: embeddings, fixed context windows, hidden layers, and ReLU
 - `notes/004-tiny-gpt.md`: token/position embeddings, self-attention, causal masks, Transformer blocks, residuals, and LayerNorm
 - `notes/005-session-handoff.md`: current project state, learned concepts, run commands, and recommended next steps
+- `notes/006-inference-sampling.md`: loading checkpoints and sampling without training
 
 ## Next likely step
 
-After the tiny GPT architecture is clear, the next milestone is to add a separate sampling script that loads checkpoints without retraining.
+A good next milestone is to refactor duplicated tokenizer/checkpoint helpers out of the training and sampling scripts.

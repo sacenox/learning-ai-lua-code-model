@@ -25,6 +25,7 @@ PYTHONPATH=src uv run python -m lua_code_model.prepare_tiny_corpus
 PYTHONPATH=src uv run python -m lua_code_model.train_bigram
 PYTHONPATH=src uv run python -m lua_code_model.train_mlp
 PYTHONPATH=src uv run python -m lua_code_model.train_gpt
+PYTHONPATH=src uv run python -m lua_code_model.sample
 ```
 
 PyTorch may print a warning about NumPy not being installed. The current scripts do not need NumPy, so we intentionally did not add it.
@@ -228,25 +229,23 @@ notes/004-tiny-gpt.md
 notes/005-session-handoff.md
 ```
 
-## Recommended next step
+## Sampling script added
 
-Add a separate sampling script that loads checkpoints without retraining.
-
-Suggested file:
+The project now has a separate inference/sampling script:
 
 ```text
 src/lua_code_model/sample.py
 ```
 
-Possible goals for that script:
+It can:
 
-- choose checkpoint path or model type
+- choose a checkpoint path with `--checkpoint`
 - load saved vocabulary and model weights
-- accept a prompt from the command line
-- expose generation settings such as `--temperature` and `--max-new-tokens`
+- accept a prompt with `--prompt`
+- expose generation settings such as `--temperature`, `--max-new-tokens`, and `--seed`
 - generate text without running training again
 
-This would reinforce the distinction between:
+This reinforces the distinction between:
 
 ```text
 training: update model weights
@@ -255,9 +254,7 @@ inference/sampling: use saved weights to generate text
 
 ## Later possible milestones
 
-After a sampling script:
-
-1. Refactor duplicated helper code across training scripts.
+1. Refactor duplicated helper code across training and sampling scripts.
 2. Add top-k sampling to make generation controls more visible.
 3. Add a small amount of real, legally usable Lua documentation/source data after recording it in `data/SOURCES.md`.
 4. Compare model behavior before/after adding data.
