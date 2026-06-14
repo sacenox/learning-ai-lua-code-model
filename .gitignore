@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated local data and training outputs
+data/processed/*
+!data/processed/.gitkeep
+checkpoints/
+runs/
