@@ -114,6 +114,7 @@ The script can load the current bigram, MLP, and GPT checkpoints.
 - `notes/004-tiny-gpt.md`: token/position embeddings, self-attention, causal masks, Transformer blocks, residuals, and LayerNorm
 - `notes/005-session-handoff.md`: current project state, learned concepts, run commands, and recommended next steps
 - `notes/006-inference-sampling.md`: loading checkpoints and sampling without training
+- `notes/007-distillation-future-experiment.md`: planned teacher/student distillation experiment
 
 ## Next likely step
 
