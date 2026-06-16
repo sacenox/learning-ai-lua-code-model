@@ -115,6 +115,7 @@ The script can load the current bigram, MLP, and GPT checkpoints.
 - `notes/005-session-handoff.md`: current project state, learned concepts, run commands, and recommended next steps
 - `notes/006-inference-sampling.md`: loading checkpoints and sampling without training
 - `notes/007-distillation-future-experiment.md`: planned teacher/student distillation experiment
+- `notes/008-future-rlm-harness.md`: future RLM-style harness/sampler experiment
 
 ## Next likely step
 
